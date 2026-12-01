@@ -23,6 +23,7 @@
     <nav aria-label="Main">
       <a href="#shows" id="nav-shows">Shows</a>
       <a href="#music">Music</a>
+      <a href="#video">Video</a>
       <a href="#photos">Photos</a>
       <a href="#about">About</a>
     </nav>
@@ -70,9 +71,18 @@
       </div>
     </section>
 
+    <section id="video">
+      <h2>Video</h2>
+      <div class="videos" id="videos"></div>
+    </section>
+
     <section id="photos">
       <h2>Photos</h2>
-      <ul class="gallery" id="gallery"></ul>
+      <div class="carousel">
+        <ul class="slides" id="slides" tabindex="0" aria-label="Photos, scroll sideways"></ul>
+        <button class="arrow prev" id="prev" aria-label="Previous photo">‹</button>
+        <button class="arrow next" id="next" aria-label="Next photo">›</button>
+      </div>
     </section>
 
     <section id="about" class="about">

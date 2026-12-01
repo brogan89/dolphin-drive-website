@@ -8,7 +8,8 @@ Everything you'll normally change is in `data.js`:
 
 - **Add a show:** add an entry to `SHOWS`. Date format is `"YYYY-MM-DDTHH:MM"` in NZ time. A show disappears 24 hours after its start time, and the Shows section hides itself when none are left.
 - **Add a single:** put the cover art in `assets/img/`, then add it to `SINGLES`. Cards link to Spotify; demos live on Demoify, so there's nothing to upload here.
-- **Add photos:** put them in `assets/img/gallery/` and add the filename to `PHOTOS`.
+- **Add photos:** make a folder per show in `assets/img/gallery/` (e.g. `2027-02-14/`), put the photos in it, and add the show to the top of `PHOTO_SETS` with its name, date, photographer credit and filenames. Every photo in the carousel is captioned with its show.
+- **Add a video:** add it to `VIDEOS` with the ID from its YouTube share link (`youtu.be/<ID>`).
 
 Commit and push. The live site updates in about a minute.
 

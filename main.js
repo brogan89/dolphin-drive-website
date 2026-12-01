@@ -36,13 +36,39 @@ $("singles").innerHTML = SINGLES.map(t => `
     </div>
   </article>`).join("");
 
-// ---------- Photos ----------
-$("gallery").innerHTML = PHOTOS.map((src, i) => `
-  <li><button data-photo="${esc(src)}" aria-label="Open photo ${i + 1}">
-    <img src="${esc(src)}" alt="Dolphin Drive live, photo ${i + 1}" loading="lazy">
-  </button></li>`).join("");
+// ---------- Video ----------
+// youtube-nocookie: YouTube sets no cookies until the visitor presses play.
+$("videos").innerHTML = VIDEOS.map(v => `
+  <figure>
+    <iframe title="${esc(v.title)}" loading="lazy"
+      src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <figcaption>${esc(v.title)}</figcaption>
+  </figure>`).join("");
 
-$("gallery").addEventListener("click", e => {
+// ---------- Photos: carousel ----------
+const track = $("slides");
+const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+track.innerHTML = PHOTO_SETS.flatMap(s => s.photos.map((f, n) => {
+  const src = `assets/img/gallery/${s.folder}/${f}`;
+  return `
+  <li>
+    <figure>
+      <button data-photo="${esc(src)}" aria-label="Open photo full size">
+        <img src="${esc(src)}" alt="Dolphin Drive live at ${esc(s.show)}, photo ${n + 1}" loading="lazy">
+      </button>
+      <figcaption><b>${esc(s.show)}</b> · ${esc(s.where)} · ${esc(s.date)} · ${n + 1}/${s.photos.length}<br>
+        <a href="${esc(s.link)}" target="_blank" rel="noopener">Photos: ${esc(s.credit)}</a></figcaption>
+    </figure>
+  </li>`;
+})).join("");
+
+$("prev").onclick = () => track.scrollBy({ left: -track.clientWidth, behavior: smooth });
+$("next").onclick = () => track.scrollBy({ left: track.clientWidth, behavior: smooth });
+
+track.addEventListener("click", e => {
   const b = e.target.closest("[data-photo]");
   if (!b) return;
   $("lightbox-img").src = b.dataset.photo;
