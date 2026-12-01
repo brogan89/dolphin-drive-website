@@ -20,6 +20,24 @@ window.SINGLES = [
   { title: "Tango", blurb: "So in love that I could tango!", cover: "assets/img/tango.jpg", spotifyTrack: "6rz2kQ3eJBNOxC35NOLvTF" }
 ];
 
+// Demos, shown on the /demos page in this order.
+// Put the .mp3 in assets/audio/demos/ and add a line here.
+window.DEMOS = [
+  { title: "Not Alone", file: "not-alone.mp3" },
+  { title: "Superstar", file: "superstar.mp3" },
+  { title: "Breakdown", file: "breakdown.mp3" },
+  { title: "To The Moon and Back", file: "to-the-moon-and-back.mp3" },
+  { title: "Covered In Flies", file: "covered-in-flies.mp3" },
+  { title: "Find My Own Way Home", file: "find-my-own-way-home.mp3" },
+  { title: "Deep In Cider", file: "deep-in-cider.mp3" },
+  { title: "Moans of Existence", file: "moans-of-existence.mp3" },
+  { title: "Live 4eva", file: "live-4eva.mp3" },
+  { title: "Death Grip", file: "death-grip.mp3" },
+  { title: "Dance The Night Away", file: "dance-the-night-away.mp3" },
+  { title: "The Colours The Magic", file: "the-colours-the-magic.mp3" },
+  { title: "Ounce of Love", file: "ounce-of-love.mp3" }
+];
+
 // Videos. youtube = the ID from the share link: youtu.be/<ID>
 window.VIDEOS = [
   { title: "Dolphin Drive Live @ Nivara Lounge", youtube: "iDS9a-jkKvw" }
